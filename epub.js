@@ -266,6 +266,9 @@ async function buildEPUB(jsonPath) {
 		meta: [ { "@property": "dcterms:modified", "#text": modifiedDate } ]
 	};
 
+	const coverItem = manifestItems.find(m => m.properties === "cover-image");
+	if (coverItem) metadata.meta.push({ "@name": "cover", "@content": coverItem.id });
+
 	if (meta.publisher) metadata["dc:publisher"] = meta.publisher;
 	else delete metadata["dc:publisher"];
 
@@ -356,7 +359,7 @@ async function buildEPUB(jsonPath) {
 		Deno.exit(1);
 	}
 
-	console.log(`Successfully generated and packed: ${epubPath}`);
+	console.log(`Successfully packed: "${epubPath}"`);
 
 	await cleanup(source);
 }
