@@ -347,7 +347,7 @@ async function buildEPUB(jsonPath) {
 
 	const cmdStep2 = new Deno.Command("zip", {
 		args: [
-			"-rX9", epubFilename, ".", "-x", "mimetype", metadataFile,
+			"-rX9", epubFilename, ".", "-x", "mimetype",
 			"*.epub", ".DS_Store", "*/.DS_Store", ".*", "*/.*" // exclusions
 		],
 		cwd: source
