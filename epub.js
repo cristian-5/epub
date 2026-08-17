@@ -55,15 +55,26 @@ function generateFileID(href, used) {
 	return candidate;
 }
 
+function decodeHTMLEntities(text) {
+	return text
+		.replace(/&amp;/g,  "&")
+		.replace(/&lt;/g,   "<")
+		.replace(/&gt;/g,   ">")
+		.replace(/&quot;/g, '"')
+		.replace(/&#39;/g,  "'");
+}
+
 async function getHTMLTitle(path, fallback) {
 	try {
 		const text = await Deno.readTextFile(path);
 		const match = text.match(/<title>(.*?)<\/title>/i);
-		if (match && match[1].trim()) return match[1].trim();
+		if (match && match[1].trim()) {
+			// unescape entities so @libs/xml doesn't double-escape them:
+			return decodeHTMLEntities(match[1].trim());
+		}
 	} catch { console.warn(`Warning: Could not read title from ${path}.`); }
 	return fallback;
 }
-
 async function getAllFiles(directory) {
 	const files = [];
 	for await (const entry of Deno.readDir(directory)) {
